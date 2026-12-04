@@ -5,7 +5,8 @@ $target = Join-Path $taskRoot 'backend\.env'
 if (Test-Path $target) { throw 'Ya existe backend\.env. Edítalo localmente; este asistente no lo sobrescribe.' }
 $confirmed = Read-Host 'Verificaste proyecto y modelo con audio/JSON en nivel gratuito, SIN facturacion? Escribe SI'
 if ($confirmed -cne 'SI') { throw 'Configuración cancelada.' }
-$model = Read-Host 'ID exacto del modelo gratuito confirmado en AI Studio'
+$model = Read-Host 'ID del modelo gratuito con audio/JSON (Enter: gemini-3.1-flash-lite)'
+if (-not $model) { $model = 'gemini-3.1-flash-lite' }
 if ($model -notmatch '^[A-Za-z0-9._/-]+$') { throw 'Modelo inválido.' }
 $ffmpeg = Read-Host 'Ruta de ffmpeg.exe (Enter si ya esta en PATH)'
 if (-not $ffmpeg) { $ffmpeg = 'ffmpeg' }

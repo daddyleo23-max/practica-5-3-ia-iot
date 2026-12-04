@@ -13,7 +13,8 @@ def replace(m):
  s=m['space'];return s+'handle /voice/* {\n'+s+'  reverse_proxy 127.0.0.1:8001\n'+s+'}\n'+s+'handle {\n'+s+'  reverse_proxy 127.0.0.1:8002\n'+s+'}'
 candidate=re.sub(pattern,replace,source)
 print(''.join(difflib.unified_diff(source.splitlines(True),candidate.splitlines(True),fromfile='actual',tofile='propuesto')))
-if not a.aplicar:raise SystemExit('Sólo revisión. Inicia primero el auxiliar en 8001; repite con --aplicar para validar y recargar.')
+if not a.aplicar:
+ print('Sólo revisión. Inicia primero el auxiliar en 8001; repite con --aplicar para validar y recargar.');raise SystemExit(0)
 stamp=datetime.datetime.now().strftime('%Y%m%d_%H%M%S');draft=path.with_name(path.name+'.voice-candidate');backup=path.with_name(path.name+'.antes_53_'+stamp+'.bak')
 draft.write_text(candidate,encoding='utf-8')
 try:

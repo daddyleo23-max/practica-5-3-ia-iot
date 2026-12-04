@@ -6,7 +6,7 @@ Autor: León Hernández Iran Pascual.
 
 ## Estado verificable
 
-Verificación local del 4 de diciembre de 2026: **40 pruebas Python y 15 JavaScript superadas**; sin llamadas IA reales ni movimientos AWS.
+Verificación local del 4 de diciembre de 2026: **44 pruebas Python y 15 JavaScript superadas**; sin llamadas IA reales ni movimientos AWS.
 
 La implementación incluye frontend, ambos adaptadores IA, validación de audio, servicio auxiliar, scripts de instalación y pruebas sintéticas. La demostración local usa datos sintéticos y está identificada como tal. **Quedan pendientes la clave privada, instalación en EC2, voz real con proveedor gratuito y la secuencia REST/WSS real de esta práctica.** No presentar esos pasos como ya comprobados. Consultar [matriz de pruebas](docs/PRUEBAS.md).
 
@@ -63,7 +63,7 @@ Abrir http://localhost:8083. Los ejemplos sintéticos no requieren AWS ni clave.
 ## Preparar Gemini gratuito
 
 1. Entrar a [AI Studio / claves](https://aistudio.google.com/apikey) y seleccionar un proyecto **Free tier sin facturación**. La suscripción de Gemini/almacenamiento no reemplaza esta clave. No activar pagos para esta práctica.
-2. Consultar [precios](https://ai.google.dev/gemini-api/docs/pricing) y [audio](https://ai.google.dev/gemini-api/docs/audio). Elegir un modelo que **en tu cuenta** confirme entrada de audio, salida JSON y entrada/salida gratuitas. El listado cambia; no se presupone un modelo disponible ni cuota ilimitada. Guardar su ID exacto.
+2. Consultar [precios](https://ai.google.dev/gemini-api/docs/pricing) y [audio](https://ai.google.dev/gemini-api/docs/audio). Elegir un modelo que **en tu cuenta** confirme entrada de audio, salida JSON y entrada/salida gratuitas. El listado cambia; no se presupone un modelo disponible ni cuota ilimitada. Guardar su ID exacto. A la fecha de implementación, la documentación lista `gemini-3.1-flash-lite` con audio, JSON y nivel gratuito; el asistente lo ofrece por defecto, sujeto a la cuota de tu proyecto.
 3. Guardar `GEMINI_API_KEY`, `GEMINI_MODEL` y `PROVIDER_FREE_TIER_CONFIRMED=true` únicamente en `backend/.env` del servidor. No subir `.env`, no pegar claves en el navegador/chat ni compartirlas con el profesor. La clave del comprador es distinta de la clave IA.
 4. Si aparece 429, esperar o probar otro proveedor ya configurado expresamente en Free Plan. El sistema no habilita facturación ni hace reintentos automáticos de interpretación.
 
