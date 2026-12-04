@@ -1,0 +1,13 @@
+# Pages: main /root. Jekyll sólo publica la entrada y el frontend.
+exclude:
+  - backend
+  - tests
+  - tools
+  - docs
+  - README.md
+  - package.json
+  - pytest.ini
+  - requirements-dev.txt
+  - .venv
+  - .env
+  - .gitignore
