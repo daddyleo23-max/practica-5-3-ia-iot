@@ -22,7 +22,7 @@ except ImportError:
     from media import MAX_BYTES,canonical_audio
     from providers import interpret,ProviderFailure
 
-load_dotenv(Path(__file__).with_name('.env'))
+load_dotenv(Path(__file__).with_name('.env'),interpolate=False)
 BASE=os.getenv('API_BASE_URL','http://127.0.0.1:8002').rstrip('/')
 if not (BASE.startswith('https://') or BASE in {'http://127.0.0.1:8002','http://localhost:8002'}): raise RuntimeError('API_BASE_URL requiere HTTPS o backend loopback8002.')
 ALLOWED={int(x) for x in os.getenv('ALLOWED_UNIT_IDS','25').split(',') if x.strip()}
